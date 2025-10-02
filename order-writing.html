@@ -1,0 +1,220 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Writing | Corporalis Services</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="relative bg-gray-50 text-gray-900">
+
+    <!-- Navbar -->
+  <header class="bg-gradient-to-r from-sky-500 to-blue-600 text-white shadow relative z-50">
+    <div class="container mx-auto flex justify-between items-center py-4 px-6">
+      <!-- Logo -->
+      <h1 class="text-2xl font-bold">Corporalis Services</h1>
+  
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex space-x-6 items-center relative">
+        <a href="index.html#home" class="hover:text-sky-200">Home</a>
+        <a href="index.html#about" class="hover:text-sky-200">About</a>
+        <a href="index.html#services" class="hover:text-sky-200">Services</a>
+        <a href="translation.html" class="hover:text-sky-200">Translation</a>
+        <a href="writing.html" class="hover:text-sky-200">Writing</a>
+  
+        <!-- Portfolio Dropdown -->
+        <div class="relative">
+          <button id="portfolio-btn" class="hover:text-sky-200 focus:outline-none">
+            Portfolio ▼
+          </button>
+          <div id="portfolio-dropdown" 
+     class="absolute right-0 mt-2 w-48 bg-white text-gray-800 rounded shadow-lg hidden z-50">
+            <a href="index.html#portfolio" class="block px-4 py-2 hover:bg-sky-100">Portfolio</a>
+            <a href="portfolio-translation.html" class="block px-4 py-2 hover:bg-sky-100">Translation Portfolio</a>
+            <a href="portfolio-writing.html" class="block px-4 py-2 hover:bg-sky-100">Writing Portfolio</a>
+          </div>
+        </div>
+  
+        <a href="index.html#contact" class="hover:text-sky-200">Contact</a>
+      </nav>
+  
+      <!-- Mobile Menu Button -->
+      <button id="menu-btn" class="md:hidden flex flex-col justify-between w-6 h-5 focus:outline-none">
+        <span class="block w-6 h-0.5 bg-white transition-transform duration-300"></span>
+        <span class="block w-6 h-0.5 bg-white transition-opacity duration-300"></span>
+        <span class="block w-6 h-0.5 bg-white transition-transform duration-300"></span>
+      </button>
+    </div>
+  
+    <!-- Mobile Nav -->
+    <div id="mobile-menu" 
+         class="max-h-0 overflow-hidden transition-all duration-500 ease-in-out md:hidden bg-gradient-to-r from-sky-600 to-blue-700">
+      <nav class="flex flex-col space-y-4 px-6 py-4">
+        <a href="index.html#home" class="hover:text-sky-200">Home</a>
+        <a href="index.html#about" class="hover:text-sky-200">About</a>
+        <a href="index.html#services" class="hover:text-sky-200">Services</a>
+        <a href="translation.html" class="hover:text-sky-200">Translation</a>
+        <a href="writing.html" class="hover:text-sky-200">Writing</a>
+  
+        <!-- Portfolio Dropdown for Mobile -->
+        <button id="mobile-portfolio-btn" class="text-left hover:text-sky-200">Portfolio ▼</button>
+        <div id="mobile-portfolio-dropdown" class="hidden flex flex-col space-y-2 pl-4">
+          <a href="index.html#portfolio" class="hover:text-sky-200">Portfolio</a>
+          <a href="portfolio-translation.html" class="hover:text-sky-200">Translation Portfolio</a>
+          <a href="portfolio-writing.html" class="hover:text-sky-200">Writing Portfolio</a>
+        </div>
+  
+        <a href="index.html#contact" class="hover:text-sky-200">Contact</a>
+      </nav>
+    </div>
+  </header>
+  
+  <!-- Dropdown Toggle Script -->
+  <script>
+    // Desktop
+    const portfolioBtn = document.getElementById('portfolio-btn');
+    const portfolioDropdown = document.getElementById('portfolio-dropdown');
+  
+    portfolioBtn.addEventListener('click', () => {
+      portfolioDropdown.classList.toggle('hidden');
+    });
+  
+    // Close dropdown if click outside
+    window.addEventListener('click', (e) => {
+      if (!portfolioBtn.contains(e.target) && !portfolioDropdown.contains(e.target)) {
+        portfolioDropdown.classList.add('hidden');
+      }
+    });
+  
+    // Mobile
+    const mobilePortfolioBtn = document.getElementById('mobile-portfolio-btn');
+    const mobilePortfolioDropdown = document.getElementById('mobile-portfolio-dropdown');
+  
+    mobilePortfolioBtn.addEventListener('click', () => {
+      mobilePortfolioDropdown.classList.toggle('hidden');
+    });
+  </script>
+  
+  
+  <!-- Script to toggle mobile menu -->
+  <script>
+    const menuBtn = document.getElementById("menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const spans = menuBtn.querySelectorAll("span");
+  
+    menuBtn.addEventListener("click", () => {
+      // Toggle menu open/close
+      if (mobileMenu.classList.contains("max-h-0")) {
+        mobileMenu.classList.remove("max-h-0");
+        mobileMenu.classList.add("max-h-screen");
+      } else {
+        mobileMenu.classList.add("max-h-0");
+        mobileMenu.classList.remove("max-h-screen");
+      }
+  
+      // Animate hamburger -> X
+      spans[0].classList.toggle("rotate-45");
+      spans[0].classList.toggle("translate-y-2");
+      spans[1].classList.toggle("opacity-0");
+      spans[2].classList.toggle("-rotate-45");
+      spans[2].classList.toggle("-translate-y-2");
+    });
+  </script>
+
+  <!-- Background Video -->
+  <video autoplay muted loop playsinline class="fixed top-0 left-0 w-full h-full object-cover -z-10">
+    <source src="orderwriting.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <!-- Overlay -->
+  <div class="fixed inset-0 bg-black bg-opacity-50 -z-10"></div>
+
+  <!-- Header -->
+  <header class="bg-blue-600 bg-opacity-90 text-white py-6 text-center shadow-lg">
+    <h1 class="text-3xl font-bold">Order Writing Services</h1>
+    <p class="mt-2">Tell us about your content needs</p>
+  </header>
+
+  <!-- Form -->
+  <section class="container mx-auto py-12 px-6 relative z-10">
+    <form action="https://formspree.io/f/xblzyydo" method="POST" enctype="multipart/form-data" class="max-w-2xl mx-auto bg-white bg-opacity-95 p-8 rounded-2xl shadow-xl backdrop-blur-md">
+
+      <!-- Package -->
+      <label class="block mb-4">
+        <span class="font-semibold text-blue-700">Selected Package</span>
+        <select name="package" class="mt-2 w-full border rounded-lg px-4 py-2 focus:ring focus:ring-blue-300">
+          <option>Starter ($30/article)</option>
+          <option>Professional ($90/article)</option>
+          <option>Enterprise ($200/article)</option>
+        </select>
+      </label>
+
+      <!-- Article Type -->
+      <label class="block mb-4">
+        <span class="font-semibold text-blue-700">Content Type</span>
+        <select name="content_type" class="mt-2 w-full border rounded-lg px-4 py-2">
+          <option>Blog / Article</option>
+          <option>Technical Writing</option>
+          <option>Copywriting</option>
+          <option>SaaS / Software</option>
+          <option>iGaming / Online Casinos</option>
+          <option>Crypto / Blockchain</option>
+          <option>White Paper</option>
+        </select>
+      </label>
+
+      <!-- Word Count -->
+      <label class="block mb-4">
+        <span class="font-semibold text-blue-700">Word Count</span>
+        <input type="number" name="word_count" placeholder="e.g., 1500" class="mt-2 w-full border rounded-lg px-4 py-2">
+      </label>
+
+      <!-- Language -->
+      <label class="block mb-4">
+        <span class="font-semibold text-blue-700">Language</span>
+        <select name="language" class="mt-2 w-full border rounded-lg px-4 py-2">
+          <option>English</option>
+          <option>French</option>
+          <option>Spanish</option>
+          <option>German</option>
+          <option>Dutch</option>
+        </select>
+      </label>
+
+      <!-- Deadline -->
+      <label class="block mb-4">
+        <span class="font-semibold text-blue-700">Deadline</span>
+        <input type="date" name="deadline" class="mt-2 w-full border rounded-lg px-4 py-2">
+      </label>
+
+      <!-- File Upload -->
+      <label class="block mb-4">
+        <span class="font-semibold text-blue-700">Upload Reference File(s)</span>
+        <input type="file" name="file_upload" class="mt-2 w-full">
+      </label>
+
+      <!-- Notes -->
+      <label class="block mb-6">
+        <span class="font-semibold text-blue-700">Additional Notes</span>
+        <textarea name="notes" rows="4" placeholder="Give us any extra instructions..." class="mt-2 w-full border rounded-lg px-4 py-2"></textarea>
+      </label>
+
+      <!-- Redirect to thank-you page -->
+      <input type="hidden" name="_next" value="thank-you.html">
+
+      <!-- Submit -->
+      <button type="submit" class="w-full bg-blue-600 text-white font-semibold py-3 rounded-lg shadow hover:bg-blue-700 transition">
+        Submit Order
+      </button>
+    </form>
+  </section>
+
+  <!-- Extra space so form never cuts off -->
+  <div class="h-20"></div>
+
+</body>
+</html>
+

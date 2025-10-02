@@ -1,0 +1,356 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio | Corporalis Services</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+    <!-- Navbar -->
+  <header class="bg-gradient-to-r from-sky-500 to-blue-600 text-white shadow relative z-50">
+    <div class="container mx-auto flex justify-between items-center py-4 px-6">
+      <!-- Logo -->
+      <h1 class="text-2xl font-bold">Corporalis Services</h1>
+  
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex space-x-6 items-center relative">
+        <a href="index.html#home" class="hover:text-sky-200">Home</a>
+        <a href="index.html#about" class="hover:text-sky-200">About</a>
+        <a href="index.html#services" class="hover:text-sky-200">Services</a>
+        <a href="translation.html" class="hover:text-sky-200">Translation</a>
+        <a href="writing.html" class="hover:text-sky-200">Writing</a>
+  
+        <!-- Portfolio Dropdown -->
+        <div class="relative">
+          <button id="portfolio-btn" class="hover:text-sky-200 focus:outline-none">
+            Portfolio ▼
+          </button>
+          <div id="portfolio-dropdown" 
+     class="absolute right-0 mt-2 w-48 bg-white text-gray-800 rounded shadow-lg hidden z-50">
+            <a href="index.html#portfolio" class="block px-4 py-2 hover:bg-sky-100">Portfolio</a>
+            <a href="portfolio-translation.html" class="block px-4 py-2 hover:bg-sky-100">Translation Portfolio</a>
+            <a href="portfolio-writing.html" class="block px-4 py-2 hover:bg-sky-100">Writing Portfolio</a>
+          </div>
+        </div>
+  
+        <a href="index.html#contact" class="hover:text-sky-200">Contact</a>
+      </nav>
+  
+      <!-- Mobile Menu Button -->
+      <button id="menu-btn" class="md:hidden flex flex-col justify-between w-6 h-5 focus:outline-none">
+        <span class="block w-6 h-0.5 bg-white transition-transform duration-300"></span>
+        <span class="block w-6 h-0.5 bg-white transition-opacity duration-300"></span>
+        <span class="block w-6 h-0.5 bg-white transition-transform duration-300"></span>
+      </button>
+    </div>
+  
+    <!-- Mobile Nav -->
+    <div id="mobile-menu" 
+         class="max-h-0 overflow-hidden transition-all duration-500 ease-in-out md:hidden bg-gradient-to-r from-sky-600 to-blue-700">
+      <nav class="flex flex-col space-y-4 px-6 py-4">
+        <a href="index.html#home" class="hover:text-sky-200">Home</a>
+        <a href="index.html#about" class="hover:text-sky-200">About</a>
+        <a href="index.html#services" class="hover:text-sky-200">Services</a>
+        <a href="translation.html" class="hover:text-sky-200">Translation</a>
+        <a href="writing.html" class="hover:text-sky-200">Writing</a>
+  
+        <!-- Portfolio Dropdown for Mobile -->
+        <button id="mobile-portfolio-btn" class="text-left hover:text-sky-200">Portfolio ▼</button>
+        <div id="mobile-portfolio-dropdown" class="hidden flex flex-col space-y-2 pl-4">
+          <a href="index.html#portfolio" class="hover:text-sky-200">Portfolio</a>
+          <a href="portfolio-translation.html" class="hover:text-sky-200">Translation Portfolio</a>
+          <a href="portfolio-writing.html" class="hover:text-sky-200">Writing Portfolio</a>
+        </div>
+  
+        <a href="index.html#contact" class="hover:text-sky-200">Contact</a>
+      </nav>
+    </div>
+  </header>
+  
+  <!-- Dropdown Toggle Script -->
+  <script>
+    // Desktop
+    const portfolioBtn = document.getElementById('portfolio-btn');
+    const portfolioDropdown = document.getElementById('portfolio-dropdown');
+  
+    portfolioBtn.addEventListener('click', () => {
+      portfolioDropdown.classList.toggle('hidden');
+    });
+  
+    // Close dropdown if click outside
+    window.addEventListener('click', (e) => {
+      if (!portfolioBtn.contains(e.target) && !portfolioDropdown.contains(e.target)) {
+        portfolioDropdown.classList.add('hidden');
+      }
+    });
+  
+    // Mobile
+    const mobilePortfolioBtn = document.getElementById('mobile-portfolio-btn');
+    const mobilePortfolioDropdown = document.getElementById('mobile-portfolio-dropdown');
+  
+    mobilePortfolioBtn.addEventListener('click', () => {
+      mobilePortfolioDropdown.classList.toggle('hidden');
+    });
+  </script>
+  
+  
+  <!-- Script to toggle mobile menu -->
+  <script>
+    const menuBtn = document.getElementById("menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const spans = menuBtn.querySelectorAll("span");
+  
+    menuBtn.addEventListener("click", () => {
+      // Toggle menu open/close
+      if (mobileMenu.classList.contains("max-h-0")) {
+        mobileMenu.classList.remove("max-h-0");
+        mobileMenu.classList.add("max-h-screen");
+      } else {
+        mobileMenu.classList.add("max-h-0");
+        mobileMenu.classList.remove("max-h-screen");
+      }
+  
+      // Animate hamburger -> X
+      spans[0].classList.toggle("rotate-45");
+      spans[0].classList.toggle("translate-y-2");
+      spans[1].classList.toggle("opacity-0");
+      spans[2].classList.toggle("-rotate-45");
+      spans[2].classList.toggle("-translate-y-2");
+    });
+  </script>
+
+  <!-- Header -->
+  <header class="bg-blue-600 text-white py-6 text-center">
+    <h1 class="text-3xl font-bold">Writing Portfolio</h1>
+    <p class="mt-2">A showcase of some of our writing projects</p>
+  </header>
+
+  <!-- Portfolio Grid -->
+  <section class="container mx-auto py-12 px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+    <!-- Card -->
+    <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition cursor-pointer"
+         onclick="openModal('Medical Translation', 'This is a professional translation project for a medical client. Deliverables included precise terminology and regulatory compliance.', 'portfolio-medical.jpg')">
+      <h3 class="text-xl font-bold text-blue-700 mb-2">Medical Translation</h3>
+      <p class="text-gray-600">English → Arabic, 25k words</p>
+    </div>
+
+    <!-- Card -->
+    <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition cursor-pointer"
+         onclick="openModal('SaaS White Paper', 'A technical white paper written for a SaaS startup, with focus on clarity and engaging tone.', 'portfolio-saas.pdf')">
+      <h3 class="text-xl font-bold text-blue-700 mb-2">SaaS White Paper</h3>
+      <p class="text-gray-600">2,500 words | Technical Writing</p>
+    </div>
+
+    <!-- Card -->
+    <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition cursor-pointer"
+         onclick="openModal('iGaming Copywriting', 'Marketing copy crafted for an iGaming platform, boosting conversions by 40%.', 'demo-video.mp4')">
+      <h3 class="text-xl font-bold text-blue-700 mb-2">iGaming Copywriting</h3>
+      <p class="text-gray-600">Landing Page | English</p>
+    </div>
+  </section>
+
+  <!-- Modal -->
+  <div id="portfolioModal" class="hidden fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50">
+    <div class="bg-white rounded-xl shadow-2xl max-w-2xl w-full p-6 relative"
+         onclick="event.stopPropagation()">
+      <!-- Close Button -->
+      <button onclick="closeModal()" class="absolute top-2 right-2 text-gray-600 hover:text-red-500 text-2xl">&times;</button>
+
+      <!-- Content -->
+      <h2 id="modalTitle" class="text-2xl font-bold text-blue-700 mb-4"></h2>
+      <p id="modalContent" class="text-gray-700 mb-4"></p>
+      <div id="modalMedia" class="w-full"></div>
+    </div>
+  </div>
+
+  <!-- Script -->
+  <script>
+    function openModal(title, content, media) {
+      document.getElementById('modalTitle').innerText = title;
+      document.getElementById('modalContent').innerText = content;
+
+      const modalMedia = document.getElementById('modalMedia');
+      modalMedia.innerHTML = '';
+
+      if (media) {
+        if (media.endsWith('.jpg') || media.endsWith('.png') || media.endsWith('.jpeg') || media.endsWith('.gif')) {
+          modalMedia.innerHTML = `<img src="${media}" alt="${title}" class="rounded-lg w-full max-h-80 object-cover">`;
+        } else if (media.endsWith('.mp4')) {
+          modalMedia.innerHTML = `<video src="${media}" controls autoplay muted class="rounded-lg w-full max-h-80 object-cover"></video>`;
+        } else if (media.endsWith('.pdf')) {
+          modalMedia.innerHTML = `<iframe src="${media}" class="w-full h-96 rounded-lg" frameborder="0"></iframe>`;
+        }
+      }
+
+      document.getElementById('portfolioModal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('portfolioModal').classList.add('hidden');
+    }
+
+    // Close modal when clicking outside
+    document.getElementById('portfolioModal').addEventListener('click', closeModal);
+  </script>
+
+ <!-- Stats Section -->
+ <section id="stats" class="bg-gradient-to-r from-sky-500 to-blue-600 py-16 text-white">
+    <div class="container mx-auto grid md:grid-cols-3 gap-10 text-center">
+      <div>
+        <h4 class="text-4xl font-bold mb-2 counter" data-target="1200">0</h4>
+        <p class="text-lg">Completed Translation Projects</p>
+      </div>
+      <div>
+        <h4 class="text-4xl font-bold mb-2 counter" data-target="1000000">0</h4>
+        <p class="text-lg">Words Translated</p>
+      </div>
+      <div>
+        <h4 class="text-4xl font-bold mb-2 counter" data-target="450">0</h4>
+        <p class="text-lg">Completed Writing Projects</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Count-up JS -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const counters = document.querySelectorAll('.counter');
+      const speed = 200; // lower = faster
+
+      const animateCounters = () => {
+        counters.forEach(counter => {
+          const updateCount = () => {
+            const target = +counter.getAttribute('data-target');
+            const count = +counter.innerText;
+            const increment = Math.ceil(target / speed);
+
+            if (count < target) {
+              counter.innerText = count + increment;
+              setTimeout(updateCount, 20);
+            } else {
+              counter.innerText = target.toLocaleString();
+            }
+          };
+          updateCount();
+        });
+      };
+
+      // Trigger when section is visible
+      const statsSection = document.querySelector('#stats');
+      let triggered = false;
+      window.addEventListener('scroll', () => {
+        const rect = statsSection.getBoundingClientRect();
+        if (!triggered && rect.top < window.innerHeight && rect.bottom >= 0) {
+          triggered = true;
+          animateCounters();
+        }
+      });
+    });
+  </script>
+
+<!-- Trusted By Section -->
+<section class="bg-white py-16 px-6">
+    <div class="container mx-auto text-center">
+      <h3 class="text-3xl font-bold text-blue-700 mb-10">Trusted by Leading Companies</h3>
+
+      <!-- Logo carousel -->
+      <div class="overflow-hidden relative">
+        <div class="flex space-x-12 animate-marquee">
+          <!-- First set of logos -->
+          <img src="Icon.jpeg" class="h-16 object-contain">
+          <img src="Iconix.png" class="h-16 object-contain">
+          <img src="id3FyO6OHf_1759321416640.jpeg" class="h-16 object-contain">
+          <img src="idaGGq_Mqe_1759321557818.jpeg" class="h-16 object-contain">
+          <img src="idAJMfmNgs_logos.jpeg" class="h-16 object-contain">
+          <img src="idfvrPhbGT_logos.png" class="h-16 object-contain">
+          <img src="idGSSfdFCg_1759321307745.jpeg" class="h-16 object-contain">
+          <img src="idngN4XP7e_1759321588147.png" class="h-16 object-contain">
+          <img src="idRMFnIolh_1759321473397.jpeg" class="h-16 object-contain">
+          <img src="idtjsoPIul_1759321534863.jpeg" class="h-16 object-contain">
+          <img src="mediaoceanlog.jpeg" class="h-16 object-contain">
+          <img src="tripadvisor.jpeg" class="h-16 object-contain">
+
+          <!-- Duplicate set of logos for seamless loop -->
+          <img src="Icon.jpeg" class="h-16 object-contain">
+          <img src="Iconix.png" class="h-16 object-contain">
+          <img src="id3FyO6OHf_1759321416640.jpeg" class="h-16 object-contain">
+          <img src="idaGGq_Mqe_1759321557818.jpeg" class="h-16 object-contain">
+          <img src="idAJMfmNgs_logos.jpeg" class="h-16 object-contain">
+          <img src="idfvrPhbGT_logos.png" class="h-16 object-contain">
+          <img src="idGSSfdFCg_1759321307745.jpeg" class="h-16 object-contain">
+          <img src="idngN4XP7e_1759321588147.png" class="h-16 object-contain">
+          <img src="idRMFnIolh_1759321473397.jpeg" class="h-16 object-contain">
+          <img src="idtjsoPIul_1759321534863.jpeg" class="h-16 object-contain">
+          <img src="mediaoceanlog.jpeg" class="h-16 object-contain">
+          <img src="tripadvisor.jpeg" class="h-16 object-contain">
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- Extra CSS for seamless scrolling logos -->
+<style>
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 20s linear infinite;
+}
+</style>
+
+<!-- Contact Section -->
+<section id="contact" class="bg-gray-100 py-16">
+    <div class="container mx-auto px-6 max-w-2xl">
+      <h3 class="text-3xl font-bold text-blue-700 text-center mb-8">Contact Us</h3>
+      <form action="https://formspree.io/f/xblzyydo" method="POST" class="bg-white p-8 rounded-2xl shadow-lg">
+        
+        <!-- Name -->
+        <label class="block mb-4">
+          <span class="font-semibold text-blue-700">Your Name</span>
+          <input type="text" name="name" required 
+            class="mt-2 w-full border rounded-lg px-4 py-2 focus:ring focus:ring-blue-300">
+        </label>
+  
+        <!-- Email -->
+        <label class="block mb-4">
+          <span class="font-semibold text-blue-700">Your Email</span>
+          <input type="email" name="email" required 
+            class="mt-2 w-full border rounded-lg px-4 py-2 focus:ring focus:ring-blue-300">
+        </label>
+  
+        <!-- Message -->
+        <label class="block mb-6">
+          <span class="font-semibold text-blue-700">Message</span>
+          <textarea name="message" rows="4" required 
+            class="mt-2 w-full border rounded-lg px-4 py-2 focus:ring focus:ring-blue-300"></textarea>
+        </label>
+  
+        <!-- Hidden field to direct to your email -->
+        <input type="hidden" name="_replyto" value="corporalisservices@gmail.com">
+
+        <!-- Redirect to thank-you page -->
+      <input type="hidden" name="_next" value="thank-you.html">
+  
+        <!-- Submit -->
+        <button type="submit" 
+          class="w-full bg-blue-600 text-white font-semibold py-3 rounded-lg shadow hover:bg-blue-700 transition">
+          Send Message
+        </button>
+      </form>
+    </div>
+  </section>
+
+<!-- Footer -->
+<footer class="bg-gray-900 text-gray-400 py-6 text-center">
+<p>© 2020 Corporalis Services. All rights reserved.</p>
+</footer>
+</body>
+</html>

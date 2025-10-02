@@ -1,0 +1,151 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thank You | Corporalis Services</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Auto-redirect after 6 seconds -->
+  <meta http-equiv="refresh" content="6;url=index.html">
+</head>
+<body class="bg-gradient-to-r from-sky-50 to-blue-100 text-gray-900 flex flex-col min-h-screen">
+
+<!-- Navbar -->
+<header class="bg-gradient-to-r from-sky-500 to-blue-600 text-white shadow relative z-50">
+    <div class="container mx-auto flex justify-between items-center py-4 px-6">
+      <!-- Logo -->
+      <h1 class="text-2xl font-bold">Corporalis Services</h1>
+  
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex space-x-6 items-center relative">
+        <a href="index.html#home" class="hover:text-sky-200">Home</a>
+        <a href="index.html#about" class="hover:text-sky-200">About</a>
+        <a href="index.html#services" class="hover:text-sky-200">Services</a>
+        <a href="translation.html" class="hover:text-sky-200">Translation</a>
+        <a href="writing.html" class="hover:text-sky-200">Writing</a>
+  
+        <!-- Portfolio Dropdown -->
+        <div class="relative">
+          <button id="portfolio-btn" class="hover:text-sky-200 focus:outline-none">
+            Portfolio ▼
+          </button>
+          <div id="portfolio-dropdown" 
+     class="absolute right-0 mt-2 w-48 bg-white text-gray-800 rounded shadow-lg hidden z-50">
+            <a href="index.html#portfolio" class="block px-4 py-2 hover:bg-sky-100">Portfolio</a>
+            <a href="portfolio-translation.html" class="block px-4 py-2 hover:bg-sky-100">Translation Portfolio</a>
+            <a href="portfolio-writing.html" class="block px-4 py-2 hover:bg-sky-100">Writing Portfolio</a>
+          </div>
+        </div>
+  
+        <a href="index.html#contact" class="hover:text-sky-200">Contact</a>
+      </nav>
+  
+      <!-- Mobile Menu Button -->
+      <button id="menu-btn" class="md:hidden flex flex-col justify-between w-6 h-5 focus:outline-none">
+        <span class="block w-6 h-0.5 bg-white transition-transform duration-300"></span>
+        <span class="block w-6 h-0.5 bg-white transition-opacity duration-300"></span>
+        <span class="block w-6 h-0.5 bg-white transition-transform duration-300"></span>
+      </button>
+    </div>
+  
+    <!-- Mobile Nav -->
+    <div id="mobile-menu" 
+         class="max-h-0 overflow-hidden transition-all duration-500 ease-in-out md:hidden bg-gradient-to-r from-sky-600 to-blue-700">
+      <nav class="flex flex-col space-y-4 px-6 py-4">
+        <a href="index.html#home" class="hover:text-sky-200">Home</a>
+        <a href="index.html#about" class="hover:text-sky-200">About</a>
+        <a href="index.html#services" class="hover:text-sky-200">Services</a>
+        <a href="translation.html" class="hover:text-sky-200">Translation</a>
+        <a href="writing.html" class="hover:text-sky-200">Writing</a>
+  
+        <!-- Portfolio Dropdown for Mobile -->
+        <button id="mobile-portfolio-btn" class="text-left hover:text-sky-200">Portfolio ▼</button>
+        <div id="mobile-portfolio-dropdown" class="hidden flex flex-col space-y-2 pl-4">
+          <a href="index.html#portfolio" class="hover:text-sky-200">Portfolio</a>
+          <a href="portfolio-translation.html" class="hover:text-sky-200">Translation Portfolio</a>
+          <a href="portfolio-writing.html" class="hover:text-sky-200">Writing Portfolio</a>
+        </div>
+  
+        <a href="index.html#contact" class="hover:text-sky-200">Contact</a>
+      </nav>
+    </div>
+  </header>
+  
+  <!-- Dropdown Toggle Script -->
+  <script>
+    // Desktop
+    const portfolioBtn = document.getElementById('portfolio-btn');
+    const portfolioDropdown = document.getElementById('portfolio-dropdown');
+  
+    portfolioBtn.addEventListener('click', () => {
+      portfolioDropdown.classList.toggle('hidden');
+    });
+  
+    // Close dropdown if click outside
+    window.addEventListener('click', (e) => {
+      if (!portfolioBtn.contains(e.target) && !portfolioDropdown.contains(e.target)) {
+        portfolioDropdown.classList.add('hidden');
+      }
+    });
+  
+    // Mobile
+    const mobilePortfolioBtn = document.getElementById('mobile-portfolio-btn');
+    const mobilePortfolioDropdown = document.getElementById('mobile-portfolio-dropdown');
+  
+    mobilePortfolioBtn.addEventListener('click', () => {
+      mobilePortfolioDropdown.classList.toggle('hidden');
+    });
+  </script>
+  
+  
+  <!-- Script to toggle mobile menu -->
+  <script>
+    const menuBtn = document.getElementById("menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const spans = menuBtn.querySelectorAll("span");
+  
+    menuBtn.addEventListener("click", () => {
+      // Toggle menu open/close
+      if (mobileMenu.classList.contains("max-h-0")) {
+        mobileMenu.classList.remove("max-h-0");
+        mobileMenu.classList.add("max-h-screen");
+      } else {
+        mobileMenu.classList.add("max-h-0");
+        mobileMenu.classList.remove("max-h-screen");
+      }
+  
+      // Animate hamburger -> X
+      spans[0].classList.toggle("rotate-45");
+      spans[0].classList.toggle("translate-y-2");
+      spans[1].classList.toggle("opacity-0");
+      spans[2].classList.toggle("-rotate-45");
+      spans[2].classList.toggle("-translate-y-2");
+    });
+  </script>
+  <!-- Thank You Section -->
+  <section class="flex-grow flex items-center justify-center text-center px-6">
+    <div class="bg-white shadow-xl rounded-2xl p-10 max-w-lg mx-auto">
+      <h1 class="text-4xl font-bold text-blue-700 mb-4">Thank You!</h1>
+      <p class="text-lg text-gray-700 mb-6">
+        We’ve received your message and our team will reply to your inquiry very soon.  
+      </p>
+      <p class="text-sm text-gray-500">
+        You’ll be redirected to our homepage in a few seconds...
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gradient-to-r from-sky-500 to-blue-600 text-white py-4 text-center">
+    <p>&copy; <span id="year"></span> Corporalis Services. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Auto-update year
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
